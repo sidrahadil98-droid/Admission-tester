@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Admission Tester · results & status</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e0e9f5 0%, #c9d9ec 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 2.5rem 2.5rem;
+            box-shadow: 0 30px 50px rgba(0, 20, 40, 0.25);
+            border: 2px solid rgba(255,255,255,0.7);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(130deg, #0b2542, #1f4b8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .university-badge {
+            background: #1f4b8a;
+            color: white;
+            padding: 0.3rem 1.5rem;
+            border-radius: 4rem;
+            font-size: 1rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .tester-grid {
+            display: flex;
+            flex-direction: row;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        /* questions panel */
+        .questions-panel {
+            flex: 2;
+            min-width: 320px;
+        }
+
+        .questions-panel h2 {
+            color: #1e3a5f;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            border-left: 7px solid #1f4b8a;
+            padding-left: 1.2rem;
+        }
+
+        .question-item {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 2rem;
+            padding: 1.6rem 2rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid rgba(255,255,255,0.9);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0b2542;
+            margin-bottom: 1rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.5);
+            padding: 0.8rem 1.4rem;
+            border-radius: 3rem;
+            border: 1px solid rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .option:hover {
+            background: rgba(255,255,255,0.9);
+            border-color: #1f4b8a;
+        }
+
+        .option input[type="radio"] {
+            width: 1.3rem;
+            height: 1.3rem;
+            accent-color: #1f4b8a;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-size: 1.1rem;
+            cursor: pointer;
+            flex: 1;
+            color: #1e2f47;
+        }
+
+        /* results panel (separate page style) */
+        .results-panel {
+            flex: 1.2;
+            min-width: 280px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(6px);
+            border-radius: 2.5rem;
+            padding: 2rem 1.8rem;
+            border: 2px solid rgba(255,255,255,0.8);
+            box-shadow: 0 15px 30px rgba(0, 20, 40, 0.1);
+            height: fit-content;
+        }
+
+        .results-panel h2 {
+            color: #1e3a5f;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 3px solid #cadff5;
+            padding-bottom: 0.8rem;
+        }
+
+        .score-circle {
+            background: white;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0.8rem auto 1.5rem auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 4px solid #1f4b8a;
+        }
+
+        .score-number {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #0b2542;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 1.2rem;
+            color: #3a5670;
+        }
+
+        .status-box {
+            background: rgba(255,255,255,0.8);
+            border-radius: 2rem;
+            padding: 1.5rem 1.2rem;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .status-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #2a4b77;
+        }
+
+        .status-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-top: 0.2rem;
+        }
+
+        .admit { color: #1b7b42; }
+        .waitlist { color: #ca8b1f; }
+        .reject { color: #b13e3e; }
+
+        .details-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            background: rgba(255,255,255,0.5);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.1rem;
+        }
+
+        .detail-item span:first-child {
+            color: #1e3a5f;
+            font-weight: 500;
+        }
+
+        .action-btn {
+            background: #1f4b8a;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 1rem 1.8rem;
+            border-radius: 3rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.15s;
+            box-shadow: 0 6px 14px rgba(0, 30, 70, 0.2);
+        }
+
+        .action-btn:hover {
+            background: #2b5da0;
+            transform: scale(1.02);
+        }
+
+        .reset-btn {
+            background: #5f6c7e;
+            margin-top: 1rem;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            color: #1e3a5f;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        hr {
+            border: 1px solid rgba(255,255,255,0.6);
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎓 University Admission Tester</h1>
+    <div class="university-badge">✦ applicant evaluation system ✦</div>
+
+    <div class="tester-grid">
+        <!-- LEFT: QUESTIONS (entry) -->
+        <div class="questions-panel">
+            <h2>📋 entrance exam (5 questions)</h2>
+
+            <div id="questionsContainer"></div>
+
+            <button class="action-btn" id="submitBtn" style="margin-top: 0.5rem;">✅ submit & see decision</button>
+        </div>
+
+        <!-- RIGHT: RESULTS (separate page style) -->
+        <div class="results-panel" id="resultsPanel">
+            <h2>📄 admission result</h2>
+
+            <div class="score-circle">
+                <span class="score-number" id="scoreDisplay">0</span>
+                <span class="score-total">/ 5</span>
+            </div>
+
+            <div class="status-box">
+                <div class="status-label">admission status</div>
+                <div class="status-value" id="statusText">not taken</div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item"><span>correct answers</span> <span id="correctCount">0</span></div>
+                <div class="detail-item"><span>incorrect</span> <span id="incorrectCount">0</span></div>
+                <div class="detail-item"><span>unanswered</span> <span id="unansweredCount">5</span></div>
+                <div class="detail-item"><span>score (%)</span> <span id="percentScore">0%</span></div>
+            </div>
+
+            <button class="action-btn" id="saveResultBtn">💾 save to records</button>
+            <button class="action-btn reset-btn" id="resetTestBtn">↻ new attempt</button>
+
+            <hr>
+            <div style="font-size:0.9rem; background: #e3edf6; padding:1rem; border-radius:1.5rem;">
+                <strong>📁 saved records (last 3):</strong>
+                <div id="savedList" style="margin-top:0.5rem; color:#1f3a5a;">none</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        ⚡ each question has one correct answer. results determine admission: ≥4 = admit, 3 = waitlist, ≤2 = reject.
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- QUESTIONS (university themed) ----------
+        const questions = [
+            {
+                text: "What is the capital city of France?",
+                options: ["Berlin", "Madrid", "Paris", "Rome"],
+                correct: 2  // index 2 -> Paris
+            },
+            {
+                text: "Which planet is known as the Red Planet?",
+                options: ["Venus", "Mars", "Jupiter", "Saturn"],
+                correct: 1  // Mars
+            },
+            {
+                text: "Who wrote 'Romeo and Juliet'?",
+                options: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"],
+                correct: 1  // Shakespeare
+            },
+            {
+                text: "What is the chemical symbol for water?",
+                options: ["O2", "CO2", "H2O", "NaCl"],
+                correct: 2  // H2O
+            },
+            {
+                text: "In what year did the United States declare independence?",
+                options: ["1776", "1789", "1812", "1865"],
+                correct: 0  // 1776
+            }
+        ];
+
+        // ---------- state ----------
+        let userAnswers = new Array(questions.length).fill(null);  // store selected option index per question
+        let submitted = false;
+        let savedResults = [];  // store last 3 results
+
+        // load saved from localStorage
+        function loadSaved() {
+            const stored = localStorage.getItem('admissionSaved');
+            if (stored) {
+                try {
+                    savedResults = JSON.parse(stored);
+                } catch (e) {
+                    savedResults = [];
+                }
+            } else {
+                savedResults = [];
+            }
+            renderSavedList();
+        }
+
+        function saveToLocal() {
+            localStorage.setItem('admissionSaved', JSON.stringify(savedResults));
+        }
+
+        // render questions dynamically
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            let html = '';
+            questions.forEach((q, qIndex) => {
+                html += `<div class="question-item" data-qindex="${qIndex}">`;
+                html += `<div class="question-text">${qIndex+1}. ${q.text}</div>`;
+                html += `<div class="options">`;
+
+                q.options.forEach((opt, optIndex) => {
+                    const checked = (userAnswers[qIndex] === optIndex) ? 'checked' : '';
+                    html += `
+                        <div class="option" data-q="${qIndex}" data-opt="${optIndex}">
+                            <input type="radio" name="q${qIndex}" value="${optIndex}" id="q${qIndex}opt${optIndex}" ${checked}>
+                            <label for="q${qIndex}opt${optIndex}">${opt}</label>
+                        </div>
+                    `;
+                });
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+
+            // attach click listeners to each option div (for better UX)
+            document.querySelectorAll('.option').forEach(div => {
+                div.addEventListener('click', function(e) {
+                    const radio = this.querySelector('input[type="radio"]');
+                    if (radio) {
+                        radio.checked = true;
+                        // trigger change event manually
+                        const event = new Event('change', { bubbles: true });
+                        radio.dispatchEvent(event);
+                    }
+                });
+            });
+
+            // radio change listeners
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', function(e) {
+                    const qIndex = parseInt(this.name.substring(1));  // name="q0" -> 0
+                    const optIndex = parseInt(this.value);
+                    userAnswers[qIndex] = optIndex;
+                });
+            });
+        }
+
+        // compute score & stats
+        function computeResults() {
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+
+            questions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null || ans === undefined) {
+                    unanswered++;
+                } else if (ans === q.correct) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+
+            const total = questions.length;
+            const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+            return { correct, incorrect, unanswered, percent };
+        }
+
+        // get admission status based on correct answers
+        function getAdmissionStatus(correctCount) {
+            if (correctCount >= 4) return { text: 'ADMIT', class: 'admit' };
+            if (correctCount === 3) return { text: 'WAITLIST', class: 'waitlist' };
+            return { text: 'REJECT', class: 'reject' };
+        }
+
+        // update result panel
+        function updateResults() {
+            const { correct, incorrect, unanswered, percent } = computeResults();
+            document.getElementById('scoreDisplay').textContent = correct;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            document.getElementById('unansweredCount').textContent = unanswered;
+            document.getElementById('percentScore').textContent = percent + '%';
+
+            const status = getAdmissionStatus(correct);
+            const statusSpan = document.getElementById('statusText');
+            statusSpan.textContent = status.text;
+            // remove previous color classes
+            statusSpan.classList.remove('admit', 'waitlist', 'reject');
+            statusSpan.classList.add(status.class);
+        }
+
+        // submit test
+        function submitTest() {
+            submitted = true;
+            updateResults();
+        }
+
+        // save current result to records (localStorage)
+        function saveCurrentResult() {
+            const { correct, percent } = computeResults();
+            const status = getAdmissionStatus(correct).text;
+
+            const record = {
+                date: new Date().toLocaleString(),
+                score: correct,
+                total: questions.length,
+                percent: percent,
+                status: status
+            };
+
+            savedResults.unshift(record);  // newest first
+            if (savedResults.length > 3) savedResults.pop();  // keep last 3
+
+            saveToLocal();
+            renderSavedList();
+        }
+
+        function renderSavedList() {
+            const listDiv = document.getElementById('savedList');
+            if (savedResults.length === 0) {
+                listDiv.innerHTML = 'none';
+                return;
+            }
+
+            let html = '<ul style="list-style-type: none; padding-left:0;">';
+            savedResults.forEach(r => {
+                html += `<li style="margin-bottom:0.5rem; padding:0.3rem 0; border-bottom:1px dotted #a0b8cf;">✓ ${r.date} — ${r.score}/${r.total} (${r.percent}%) <strong>${r.status}</strong></li>`;
+            });
+            html += '</ul>';
+            listDiv.innerHTML = html;
+        }
+
+        // reset everything
+        function resetTest() {
+            userAnswers = new Array(questions.length).fill(null);
+            submitted = false;
+            // uncheck all radios
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            // reset display
+            document.getElementById('scoreDisplay').textContent = '0';
+            document.getElementById('correctCount').textContent = '0';
+            document.getElementById('incorrectCount').textContent = '0';
+            document.getElementById('unansweredCount').textContent = questions.length;
+            document.getElementById('percentScore').textContent = '0%';
+            const statusSpan = document.getElementById('statusText');
+            statusSpan.textContent = 'not taken';
+            statusSpan.classList.remove('admit', 'waitlist', 'reject');
+        }
+
+        // initial render
+        renderQuestions();
+        loadSaved();
+        resetTest(); // sets default view
+
+        // event listeners
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            submitTest();
+        });
+
+        document.getElementById('saveResultBtn').addEventListener('click', () => {
+            // we can save even if not submitted? better require submission, but we allow
+            const { correct } = computeResults();
+            if (userAnswers.every(a => a === null)) {
+                alert('Attempt at least one question before saving.');
+                return;
+            }
+            saveCurrentResult();
+        });
+
+        document.getElementById('resetTestBtn').addEventListener('click', () => {
+            resetTest();
+        });
+
+        // optional: when radio changes, we can live update? not needed, but we can show live preview? but we have submit.
+        // to keep UX clear, we only update results on submit.
+    })();
+</script>
+
+<!-- subtle style improvement -->
+<style>
+    .option.selected {
+        background: #c1dbf5;
+    }
+    .status-value {
+        transition: 0.2s;
+    }
+    #savedList {
+        max-height: 150px;
+        overflow-y: auto;
+        font-size: 0.9rem;
+    }
+</style>
+</body>
+</html>
